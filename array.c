@@ -83,50 +83,156 @@
 // }
 
 
-int main(void){
-    int mat[2][4]={{10,11,12,13},{14,15,16,17}};
-    int trans[4][2];
+// int main(void){
+//     int mat[2][4]={{10,11,12,13},{14,15,16,17}};
+//     int trans[4][2];
 
-    for(int i=0;i<2;i++){
-        for(int j=0;j<4;j++){
-            trans[j][i]=mat[i][j];
-        }
+//     for(int i=0;i<2;i++){
+//         for(int j=0;j<4;j++){
+//             trans[j][i]=mat[i][j];
+//         }
+//     }
+// }
+
+// int main(){
+//     int m,n;
+//     printf("Enter rows and columns of both matrix: \n");
+//     scanf("%d %d", &m, &n);
+    
+
+//     int mat1[m][n],mat2[m][n],sum[m][n];
+    
+//     printf("Enter first matrix\n");
+//     for(int i=0;i<m;i++){
+//         for(int j=0;j<n;j++){
+//             printf("Enter the value in %d row: ",i+1);
+//             scanf("%d",&mat1[i][j]);
+//         }
+//         printf("\n");
+//     }
+//     printf("Enter Second matrix\n");
+//     for(int i=0;i<m;i++){
+//         for(int j=0;j<n;j++){
+//             printf("Enter the value in %d row: ",i+1);
+//             scanf("%d",&mat2[i][j]);
+//         }
+//         printf("\n");
+//     }
+//     for(int i=0;i<m;i++){
+//         for(int j=0;j<n;j++){
+//             sum[i][j]=mat1[i][j]+mat2[i][j];
+//         }
+//         printf("\n");
+//     }
+//     return 0;
+// }
+
+
+#include <stdio.h>
+#include <ctype.h>
+#include <stdlib.h>
+
+// int main() {
+//     int n = 128;
+//     char *str = malloc((size_t)n * sizeof(char));
+
+
+//     printf("Enter your String: ");
+//     if (fgets(str, n, stdin) != NULL) {
+//         int vowelCount = 0;
+
+        
+//         for (int i = 0; str[i] != '\0'; i++) {
+//             char ch = tolower((unsigned char)str[i]);
+//             if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+//                 vowelCount++;
+//             }
+//         }
+
+//         printf("Number of vowels in string is: %d\n", vowelCount);
+//     }
+
+//     free(str);
+//     str = NULL; 
+
+//     return 0;
+// }
+
+
+// int main(){
+//     int n1,n2;
+
+//     printf("Enter How many rows and coloumns you want: ");
+//     scanf("%d %d",&n1,&n2);
+
+//     int arr[n1][n2];
+
+//     for (int i = 0;i<n1;i++){
+//         for(int j=0;j<n2;j++){
+//             printf("Enter the value of a[%d][%d]: ",i,j);
+//             scanf("%d",&arr[i][j]);
+//         }
+//         printf("\n");
+//     }
+
+    
+//     int sum = 0;
+//     for (int i = 0;i<n1;i++){
+//         for(int j=0;j<n2;j++){
+//             sum += arr[i][j];
+//         }
+//     }
+//     for (int i = 0;i<n1;i++){
+//         for(int j=0;j<n2;j++){
+//             printf("%d",arr[i][j]);
+//             printf("\t");
+//         }
+//         printf("\n");
+//     }
+//     printf("\n");
+
+//     printf("Sum of all values %d",sum);
+
+// }
+typedef struct 
+{
+    char title[100];
+    char author[100];
+    int price;
+    
+}BOOK;
+
+void inputBooks(BOOK *B,int count){
+    for (int i = 0;i < count; i++){
+        printf("Enter the Title of the Book: ");
+        scanf(" %99[^\n]", B[i].title);
+        
+
+        printf("Enter the Author of the Book: ");
+        scanf(" %99[^\n]", B[i].author);
+
+        printf("Enter the price of the Book: ");
+        scanf("%d",&B[i].price);
+    }
+
+}
+void displayBooks(BOOK *B,int count){
+    printf("Title\tAuthor\tPrice");
+    for (int i = 0; i < count; i++){
+        if(B[i].price>500){
+            printf("%s\t%s\t%d",B[i].title,B[i].author,B[i].price);}
     }
 }
 
 int main(){
-    int m,n;
-    printf("Enter rows and columns of both matrix: \n");
-    scanf("%d %d", &m, &n);
-    
+    BOOK B[5];
 
-    int mat1[m][n],mat2[m][n],sum[m][n];
-    
-    printf("Enter first matrix\n");
-    for(int i=0;i<m;i++){
-        for(int j=0;j<n;j++){
-            printf("Enter the value in %d row: ",i+1);
-            scanf("%d",&mat1[i][j]);
-        }
-        printf("\n");
-    }
-    printf("Enter Second matrix\n");
-    for(int i=0;i<m;i++){
-        for(int j=0;j<n;j++){
-            printf("Enter the value in %d row: ",i+1);
-            scanf("%d",&mat2[i][j]);
-        }
-        printf("\n");
-    }
-    for(int i=0;i<m;i++){
-        for(int j=0;j<n;j++){
-            sum[i][j]=mat1[i][j]+mat2[i][j];
-        }
-        printf("\n");
-    }
+    inputBooks(B,5);
+    displayBooks(B,5);
     return 0;
-}
+    
 
+}
 
 
 
