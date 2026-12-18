@@ -87,3 +87,29 @@
 //     return;
 
 // }
+
+
+
+void fibonachi(int n){
+    int t1,t2,next_term;
+
+    if (n<=1){
+        printf("Positive number only");
+    }
+    if(n==1){
+        printf("%d",t2);
+    }
+
+    for(int i = 0; i<n-1;i++){
+        printf("%d\t",t2);
+        next_term = t1+t2;
+        t1=t2;
+        t2=next_term;
+    }
+}
+
+
+int main(){
+    fibonachi(19);
+    return 0;
+}
